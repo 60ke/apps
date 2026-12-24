@@ -4,8 +4,8 @@ const apps = [
   [
     "hanmeimei",
     "韩梅梅",
-    "双语对照阅读，划词翻译与英美发音",
-    "Bilingual reading, word lookup and pronunciation",
+    "网页双语阅读、桌面截图翻译与本地离线翻译",
+    "Bilingual browsing, screenshot translation and offline desktop translation",
     "hanmeimei-extension",
     "12",
   ],
@@ -141,7 +141,17 @@ function list() {
     apps
       .map(([id, title, cn, eng, repo, type], i) =>
         (!f || type.includes(f)) &&
-        [title, cn, eng, repo, id].join(" ").toLowerCase().includes(v)
+        [
+          title,
+          cn,
+          eng,
+          repo,
+          id,
+          i === 0 ? "Windows macOS Linux DEB RPM AppImage Chrome" : "",
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(v)
           ? '<a href="#' +
             id +
             '" data-product="' +
@@ -182,6 +192,54 @@ function render() {
   hero();
   list();
 }
+function hanmeimeiDownloads(extension) {
+  const repo = "https://github.com/60ke/hanmeimei";
+  const latest = repo + "/releases/latest";
+  const link = (action, url, label) =>
+    `<a data-action="${action}" data-product="hanmeimei" href="${url}">${label}</a>`;
+  const groups = [
+    ["Windows", [["x64 · ZIP", "windows-x64.zip"]]],
+    [
+      "macOS",
+      [
+        ["Apple Silicon", "macos-arm64.tar.gz"],
+        ["Intel", "macos-x64.tar.gz"],
+      ],
+    ],
+    [
+      "Linux",
+      [
+        ["DEB", "linux-amd64.deb"],
+        ["RPM", "linux-x86_64.rpm"],
+        ["AppImage", "x86_64.AppImage"],
+        ["tar.gz", "linux-x86_64.tar.gz"],
+      ],
+    ],
+  ];
+  const rows = groups
+    .map(
+      ([os, files]) =>
+        `<dt>${os}</dt><dd>${files
+          .map(([label, file]) =>
+            link("download", latest + "/download/hanmeimei-" + file, label),
+          )
+          .join("")}</dd>`,
+    )
+    .join("");
+  return `<h3>${t("桌面版", "Desktop")}</h3>
+    <dl>${rows}</dl>
+    <div class="resources">
+      ${link("releases", latest, t("版本与校验值", "Release & checksums"))}
+      ${link("source", repo + "/blob/main/desktop/README.md", t("安装指南", "Installation guide"))}
+    ${link("source", repo, t("桌面源码", "Source"))}
+    </div>
+    <h3>${t("浏览器扩展", "Browser extension")}</h3>
+    ${link("releases", extension + "/releases/latest", t("下载 Chrome 扩展", "Download Chrome extension"))}
+    <div class="resources">
+      ${link("source", extension, t("扩展源码", "Extension source"))}
+      ${link("privacy", "privacy.html", t("隐私说明", "Privacy"))}
+    </div>`;
+}
 function route() {
   const i = apps.findIndex((a) => "#" + a[0] === location.hash);
   if (i < 0) {
@@ -197,20 +255,6 @@ function route() {
       t("前往 Chrome 应用商店", "Chrome Web Store"),
       "https://chromewebstore.google.com/detail/" + store,
     ]);
-  if (i === 0)
-    links.push(
-      [
-        "releases",
-        t("浏览器扩展 · GitHub 下载", "Extension · GitHub Releases"),
-        gh + "/releases/latest",
-      ],
-      [
-        "desktop",
-        t("Linux 桌面版", "Linux desktop"),
-        "https://github.com/60ke/hanmeimei/releases/latest",
-      ],
-      ["privacy", t("扩展隐私说明", "Extension privacy"), "privacy.html"],
-    );
   if (i === 1)
     links.push([
       "site",
@@ -231,20 +275,24 @@ function route() {
   $("dialog img").src = "icons/" + i + ".png";
   $("#appName").textContent = name(i);
   $("dialog p").textContent = desc(i);
-  $("dialog div").innerHTML = links
-    .map(
-      ([action, label, url]) =>
-        '<a data-action="' +
-        action +
-        '" data-product="' +
-        id +
-        '" href="' +
-        url +
-        '">' +
-        label +
-        "</a>",
-    )
-    .join("");
+  dialog.classList.toggle("downloads", i === 0);
+  $("dialog div").innerHTML =
+    i === 0
+      ? hanmeimeiDownloads(gh)
+      : links
+          .map(
+            ([action, label, url]) =>
+              '<a data-action="' +
+              action +
+              '" data-product="' +
+              id +
+              '" href="' +
+              url +
+              '">' +
+              label +
+              "</a>",
+          )
+          .join("");
   dialog.showModal();
   track("view", id);
 }

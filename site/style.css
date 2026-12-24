@@ -283,7 +283,7 @@ dialog a {
   padding: 13px 16px;
   border-radius: 12px;
 }
-dialog a:first-child {
+dialog:not(.downloads) a:first-child {
   background: var(--ink);
   color: var(--bg);
 }
@@ -363,5 +363,103 @@ body.dark small {
   em {
     right: 14px;
     top: 16px;
+  }
+}
+
+dialog.downloads {
+  width: min(510px, 94%);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.downloads img {
+  float: left;
+  width: 57px;
+  margin-right: 16px;
+}
+.downloads h2 {
+  margin: 0 0 5px;
+}
+.downloads p {
+  font-size: 14px;
+  margin: 0;
+}
+.downloads h3 {
+  clear: both;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin: 22px 0 14px;
+  font-size: 16px;
+}
+.downloads dl {
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.downloads dd,
+.downloads .resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.downloads a {
+  display: inline-block;
+  color: var(--ink);
+  background: var(--muted);
+  padding: 10px 12px;
+  margin: 0;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.downloads dd a::after {
+  content: "↓";
+  margin-left: 6px;
+}
+.downloads .resources {
+  margin-top: 14px;
+  gap: 16px;
+}
+.downloads .resources a {
+  padding: 4px 0;
+  color: var(--dim);
+  background: transparent;
+  font-size: 13px;
+}
+.downloads .resources a::after {
+  margin-left: 4px;
+}
+.downloads a:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.downloads .resources a:hover {
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+}
+@media (max-width: 500px) {
+  dialog.downloads {
+    padding: 20px;
+  }
+  .downloads dl {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .downloads dd a {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  .downloads dt:not(:first-child) {
+    margin-top: 6px;
+  }
+  .downloads img {
+    width: 42px;
+    margin-right: 10px;
+  }
+  .downloads p {
+    clear: both;
+    padding-top: 10px;
   }
 }
