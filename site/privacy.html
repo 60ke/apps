@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="referrer" content="no-referrer" /><title>
+    韩梅梅与 60ke Apps 隐私说明</title
+  ><link rel="stylesheet" href="style.css" />
+  <main style="max-width: 760px; line-height: 1.9; padding: 40px 0">
+    <a href="./">← 60ke Apps</a>
+    <h1 style="font-size: 32px">韩梅梅 · 网页翻译隐私说明</h1>
+    <p>
+      适用于 Hanmeimei 浏览器扩展 0.1.17 及 60ke Apps 目录。更新于 2026-12-24。
+    </p>
+    <h2>翻译和朗读</h2>
+    <p>
+      点翻译网页时，扩展读取页面正文。默认开启划词翻译，选中文字时会自动发送所选内容给当前服务。可在设置中关闭自动弹出，改为点击图标后翻译。敏感页面请先关闭自动弹出或限制扩展的网站访问。页面地址还在本机用于识别禁用的网站及
+      GitHub Notebook。
+    </p>
+    <p>
+      默认微软模式可使用 Edge
+      内置翻译或向微软在线服务发送待翻译文本。Google、MyMemory、腾讯混元、ChatGPT
+      及自定义 API 按选择接收文本与必要参数，接口密钥仅用于相应服务。Chrome
+      本地翻译和本机 Hy
+      离线模式在设备处理翻译，首次准备需下载模型。英美音标在本机查询，点击英美发音时助手将单词发送到微软
+      Edge TTS。其他朗读可能使用系统或浏览器的在线语音。
+    </p>
+    <h2>本机数据与备份</h2>
+    <p>
+      浏览器本地保存偏好、接口配置、禁用域名和收藏的原文、译文与音标。本机助手按需处理登录及授权，ChatGPT
+      凭据由本机助手和系统凭据库管理。只有主动操作 GitHub 备份或恢复时才经本机
+      GitHub CLI
+      访问个人私有仓库。备份可能含生词、译文、音标或设置及禁用网站列表，不含 API
+      密钥和授权令牌。删除生词、清空密钥、退出登录或卸载扩展可清理相应本地数据，备份及历史需在
+      GitHub 单独删除。第三方服务按各自隐私政策处理请求。
+    </p>
+    <h2>可选扩展统计</h2>
+    <p>
+      默认关闭。在设置的「隐私」中可随时开关。开启后向 60ke 的 Cloudflare Worker
+      发送界面、产品及固定操作名，用于了解翻译、朗读、设置和生词本功能的使用次数。统计不含网页地址、选中文本、译文、输入值、密钥或设备标识。关闭后停止上报。
+    </p>
+    <h2>60ke Apps 网站统计</h2>
+    <p>
+      网站由 GitHub Pages
+      托管，统计浏览、分类、搜索操作及入口点击，不发送搜索文字。网站本地保存主题、语言以及按北京时间每天更新的随机访客编号，仅主页访问发送该编号用于当日去重。访问者启用
+      GPC 或 DNT 时不发送网站统计。可通过浏览器清除网站数据。
+    </p>
+    <p>
+      Cloudflare 和 GitHub 等基础设施提供商会处理连接所需的网络信息。D1 不保存
+      IP
+      地址，去重编号在次日有新访问时删除，按日期汇总的计数长期保留。我们不出售用户数据，不用于广告或用户画像。扩展数据的使用及转移遵循
+      <a
+        href="https://developer.chrome.com/docs/webstore/program-policies/limited-use"
+        >Chrome Web Store 用户数据政策的有限使用要求</a
+      >。
+    </p>
+    <p>
+      如需反馈或申请数据处理协助，请通过
+      <a href="https://github.com/60ke/hanmeimei-extension/issues"
+        >项目反馈页</a
+      >
+      联系 60ke。请勿在公开问题中提交隐私数据。
+    </p>
+  </main>
+</html>
