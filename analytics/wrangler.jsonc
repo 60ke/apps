@@ -1,1 +1,19 @@
-{"name":"sixtyke-apps-stats","main":"worker.js","compatibility_date":"2026-05-01","workers_dev":true,"observability":{"enabled":false},"d1_databases":[{"binding":"DB","database_name":"sixtyke-apps-stats","database_id":"738d2698-58bf-46bc-9e10-8a45a742b1cc"}]}
+{
+  "name": "sixtyke-apps-stats",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": false
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sixtyke-apps-stats",
+      "database_id": "738d2698-58bf-46bc-9e10-8a45a742b1cc"
+    }
+  ],
+  "vars": {
+    "STORE_ID": "bidmkdaobkfpjcenbocichelammpbpno"
+  }
+}
