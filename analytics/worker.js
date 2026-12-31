@@ -1,3 +1,4 @@
+import { dashboard } from "./dashboard.js";
 const web = "https://60ke.github.io";
 const products =
   "apps hanmeimei openbridge shima bilibili pasto netspeed closeall rightenhance req".split(
@@ -28,35 +29,7 @@ export default {
       const days = [1, 7, 30].includes(+url.searchParams.get("days"))
         ? +url.searchParams.get("days")
         : 7;
-      const { results } = await env.DB.prepare(
-        "SELECT surface,app,action,sum(total) n FROM counts WHERE day>=date('now','+8 hours',?) GROUP BY surface,app,action ORDER BY n DESC",
-      )
-        .bind("-" + (days - 1) + " days")
-        .all();
-      return new Response(
-        '<meta charset=utf-8><meta name=viewport content="width=device-width"><title>60ke Apps · 统计</title><style>body{font:16px system-ui;max-width:850px;margin:6vh auto;padding:15px}table{margin-top:24px;width:100%;text-align:left;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ddd}</style><h1>60ke Apps · 近 ' +
-          days +
-          ' 天</h1><a href="?days=1">今天</a> · <a href="?days=7">近 7 天</a> · <a href="?days=30">近 30 天</a><p>北京时间 · daily_unique 为每日独立访客数之和</p><table><tr><th>界面</th><th>产品</th><th>操作</th><th>次数</th></tr>' +
-          results
-            .map(
-              (r) =>
-                "<tr>" +
-                [r.surface, r.app, r.action, r.n]
-                  .map((x) => "<td>" + x + "</td>")
-                  .join("") +
-                "</tr>",
-            )
-            .join("") +
-          "</table>",
-        {
-          headers: {
-            "Content-Type": "text/html;charset=utf-8",
-            "Cache-Control": "no-store",
-            "Content-Security-Policy":
-              "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
-          },
-        },
-      );
+      return dashboard(env.DB, days);
     }
     if (url.pathname != "/event" || req.method !== "POST")
       return new Response(null, { status: 404 });
